@@ -1,0 +1,40 @@
+/* Primary Octolo calendar: mint surfaces. */
+.jsc-surface[data-jsc-theme="octolo-primary"] {
+  --jsc-fallback-surface: #f3fcf8;
+  --jsc-fallback-text: #145233;
+  --jsc-fallback-muted: #3d7a5c;
+  --jsc-fallback-border: #b7e6cf;
+  --jsc-fallback-subtle: #e4f8ee;
+  --jsc-fallback-accent: var(--jsu-octolo-primary, #69dfa4);
+}
+
+@media (prefers-color-scheme: dark) {
+  .jsc-surface[data-jsc-theme="octolo-primary"]:not(
+      [data-jsc-color-scheme="light"]
+    ) {
+    --jsc-fallback-surface: #10281d;
+    --jsc-fallback-text: #e7f8ef;
+    --jsc-fallback-muted: #9dccb4;
+    --jsc-fallback-border: #2d6a4c;
+    --jsc-fallback-subtle: #163526;
+    --jsc-fallback-accent: var(--jsu-octolo-primary, #69dfa4);
+  }
+}
+
+.jsc-surface[data-jsc-theme="octolo-primary"][data-jsc-color-scheme="light"] {
+  --jsc-fallback-surface: #f3fcf8;
+  --jsc-fallback-text: #145233;
+  --jsc-fallback-muted: #3d7a5c;
+  --jsc-fallback-border: #b7e6cf;
+  --jsc-fallback-subtle: #e4f8ee;
+  --jsc-fallback-accent: var(--jsu-octolo-primary, #69dfa4);
+}
+
+.jsc-surface[data-jsc-theme="octolo-primary"][data-jsc-color-scheme="dark"] {
+  --jsc-fallback-surface: #10281d;
+  --jsc-fallback-text: #e7f8ef;
+  --jsc-fallback-muted: #9dccb4;
+  --jsc-fallback-border: #2d6a4c;
+  --jsc-fallback-subtle: #163526;
+  --jsc-fallback-accent: var(--jsu-octolo-primary, #69dfa4);
+}

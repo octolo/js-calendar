@@ -1,0 +1,37 @@
+import type { Appearance, ViewName } from "../model/types.ts";
+import { FieldBag } from "./fields.ts";
+export declare function renderToolbar(options: {
+    appearance: Appearance;
+    bag: FieldBag;
+    period: string;
+    date: string;
+    dateLabel: string;
+    locale: string;
+    calendarSystem: string;
+    weekStartsOn: number;
+    view: ViewName;
+    canCreate: boolean;
+    onPrev: () => void;
+    onNext: () => void;
+    onPrevEvent: () => void;
+    onNextEvent: () => void;
+    onDate: (value: string) => void;
+    onView: (view: ViewName) => void;
+    onCreate: () => void;
+    onSettings: () => void;
+    onSources?: () => void;
+    onFilters?: () => void;
+    search?: string;
+    onSearch?: (value: string) => void;
+    searchOpen?: boolean;
+    onSearchOpen?: () => void;
+    onSearchClose?: () => void;
+}): HTMLElement;
+export declare function renderTools(options: {
+    appearance: Appearance;
+    bag: FieldBag;
+    search?: string;
+    onSearch?: (value: string) => void;
+    onSources?: () => void;
+    onFilters?: () => void;
+}): HTMLElement;

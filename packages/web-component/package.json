@@ -1,0 +1,38 @@
+{
+  "name": "@octolo/js-calendar-web-component",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Native HTML wrapper",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/octolo/js-calendar.git",
+    "directory": "packages/web-component"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser.js": "./browser/js-calendar-web-component.js"
+  },
+  "files": [
+    "dist",
+    "browser",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./dist/index.js",
+    "./browser/js-calendar-web-component.js"
+  ],
+  "dependencies": {
+    "@octolo/js-calendar": "0.1.0",
+    "@octolo/js-calendar-pickers": "0.1.0"
+  }
+}

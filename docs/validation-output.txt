@@ -1,0 +1,39 @@
+Build: 7 modules, 5 bundles classiques + 2 bundles ESM autonomes, déclarations, CSS, builder et exemples.
+✔ normalization: offset required, all-day interval exclusive and source namespaced (6.600597ms)
+✔ overlap includes events spanning the period and excludes end boundary (15.011475ms)
+✔ event-specific permission overrides and read-only source (0.746546ms)
+✔ cross-filters preserve exact combination when grouping is inverted (3.091394ms)
+✔ multi-valued dimension: any selected combination matches, missing values retained (0.740697ms)
+✔ memory CRUD and isolation of input copies (0.818524ms)
+✔ REST page pagination, custom mapping and query interval (6.606146ms)
+✔ REST offset and cursor pagination (2.156032ms)
+✔ REST next links, loop detection, incomplete pagination and origin restriction (3.224324ms)
+✔ REST respects abort (0.895601ms)
+✔ holiday connector exposes read-only all-day events; mocked HTTP only (1.701888ms)
+✔ civil date validation and leap day (17.138533ms)
+✔ Gregorian month includes surrounding week when needed (49.408604ms)
+✔ non-Gregorian month is calculated using real month boundaries (21.921679ms)
+✔ zoned timestamps are invariant and handle DST gaps and folds (5.54184ms)
+✔ range boundaries account for 23h and 25h days (1.570018ms)
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+✓ Autonomous HTML builder: three active providers, 12 unique events
+✓ Agenda lists events chronologically
+✓ Crossed filter selections preserved on regrouping
+✓ Read-only AG cannot move; host-provided buffet/attendance modal works
+✓ Dynamic-form edit of authorized memory-backed event
+✓ Authorized event movement uses provider mutation
+✓ Calendar system changes month grid, not canonical anchor
+✓ Shared Octolo presets, radius and border overrides
+✓ Date popover and range picker with unavailable days
+✓ Builder / Playground / Code switch
+✓ Mobile page contains horizontal calendar overflow
+✓ Example vanilla
+✓ Example esm
+✓ Example web-component
+✓ Example react
+✓ Example vue
+✓ Direct native ESM bundle without npm or import map
+✓ Stale source response ignored, failing source isolated, destroy preserves host children
+Browser checks: 18 passed; no uncaught page errors.

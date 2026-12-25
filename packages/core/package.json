@@ -1,0 +1,51 @@
+{
+  "name": "@octolo/js-calendar",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Framework-agnostic modular calendar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/octolo/js-calendar.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser.js": "./browser/js-calendar.js",
+    "./base.css": "./src/base.css",
+    "./style.css": "./src/style.css",
+    "./themes/default.css": "./src/themes/default.css",
+    "./themes/glass.css": "./src/themes/glass.css",
+    "./themes/octolo.css": "./src/themes/octolo.css",
+    "./themes/octolo-primary.css": "./src/themes/octolo-primary.css",
+    "./themes/octolo-secondary.css": "./src/themes/octolo-secondary.css",
+    "./full.css": "./dist/full.css",
+    "./browser.esm.js": "./browser/js-calendar.esm.js"
+  },
+  "files": [
+    "dist",
+    "browser",
+    "README.md",
+    "src/base.css",
+    "src/style.css",
+    "src/themes"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@octolo/js-ui": "^0.1.3",
+    "@octolo/js-overlay": "^0.8.5",
+    "@octolo/js-dynamic-form": "^0.4.0",
+    "@octolo/js-calendar-temporal": "0.1.0",
+    "@octolo/js-calendar-pickers": "0.1.0"
+  }
+}

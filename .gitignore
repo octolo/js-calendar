@@ -1,0 +1,9 @@
+node_modules/
+*.tgz
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+.tmp/
+.build-types/
+*.log

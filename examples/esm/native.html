@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ES Modules natifs sans bundler</title>
+  <link rel="stylesheet" href="../../packages/core/dist/full.css">
+  <style>body{margin:24px;font-family:system-ui}</style>
+</head>
+<body>
+  <h1>Import ES Module direct</h1>
+  <div id="calendar"></div>
+  <script type="module">
+    import {createCalendar} from "../../packages/core/browser/js-calendar.esm.js";
+    createCalendar(document.querySelector("#calendar"), {
+      date:"2026-02-02",locale:"fr-FR",
+      events:[{id:"one",title:"Événement ES natif",start:"2026-02-02"}]
+    });
+  </script>
+</body>
+</html>

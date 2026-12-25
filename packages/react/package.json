@@ -1,0 +1,37 @@
+{
+  "name": "@octolo/js-calendar-react",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React wrapper",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/octolo/js-calendar.git",
+    "directory": "packages/react"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "@octolo/js-calendar": "0.1.0",
+    "@octolo/js-calendar-pickers": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+.jsc-calendar[data-jsc-theme="default"] {
+  box-shadow: 0 3px 14px #0000000a;
+}
+.jsc-surface[data-jsc-theme="none"] {
+  --jsc-radius: var(--jsc-custom-radius, 0px);
+}

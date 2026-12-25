@@ -1,0 +1,256 @@
+@import "@octolo/js-ui/style.css";
+@import "@octolo/js-overlay/style.css";
+@import "@octolo/js-dynamic-form/style.css";
+.jsc-picker,
+.jsc-picker-trigger-host {
+  --jscp-bg: var(--jscp-custom-bg, var(--jsc-fallback-surface, #fff));
+  --jscp-fg: var(--jscp-custom-color, var(--jsc-fallback-text, #212121));
+  --jscp-line-solid: var(--jsc-fallback-border, #d3d3d3);
+  --jscp-line: var(--jscp-line-solid);
+  --jscp-selected: var(--jsc-fallback-accent, #216b64);
+  --jscp-radius: var(--jscp-custom-radius, var(--jsu-radius, 0.25rem));
+  --jscp-border: var(--jscp-custom-border-width, var(--jsu-border-width, 1px));
+}
+.jsc-picker {
+  min-width: 240px;
+  max-width: 320px;
+  background: var(--jscp-bg);
+  color: var(--jscp-fg);
+  padding: 10px;
+  font: inherit;
+  border: var(--jscp-border) solid var(--jscp-line);
+  border-radius: var(--jscp-radius);
+  box-sizing: border-box;
+}
+.jsc-picker[data-jscp-color-scheme="dark"],
+.jsc-picker-trigger-host[data-jscp-color-scheme="dark"] {
+  --jscp-bg: var(--jscp-custom-bg, #2a2824);
+  --jscp-fg: var(--jscp-custom-color, #f3efe8);
+  --jscp-line-solid: #5e5952;
+  --jscp-selected: #68b8a9;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .jsc-picker[data-jscp-color-scheme="auto"],
+  .jsc-picker-trigger-host[data-jscp-color-scheme="auto"] {
+    --jscp-bg: var(--jscp-custom-bg, #2a2824);
+    --jscp-fg: var(--jscp-custom-color, #f3efe8);
+    --jscp-line-solid: #5e5952;
+    --jscp-selected: #68b8a9;
+    color-scheme: dark;
+  }
+}
+.jsc-picker:is([style*="--jscp-custom-bg"], [style*="--jscp-custom-color"]),
+.jsc-picker-trigger-host:is(
+  [style*="--jscp-custom-bg"],
+  [style*="--jscp-custom-color"]
+) {
+  --jscp-line-solid: color-mix(in srgb, var(--jscp-fg) 22%, var(--jscp-bg));
+}
+.jsc-picker[data-jscp-size="small"],
+.jsc-picker-trigger-host[data-jscp-size="small"] {
+  --jscp-radius: var(--jscp-custom-radius, var(--jsu-radius-small, 0.15rem));
+}
+.jsc-picker[data-jscp-size="large"],
+.jsc-picker-trigger-host[data-jscp-size="large"] {
+  --jscp-radius: var(--jscp-custom-radius, var(--jsu-radius-large, 0.35rem));
+}
+.jsc-picker[data-jscp-theme="none"],
+.jsc-picker-trigger-host[data-jscp-theme="none"] {
+  --jscp-radius: var(--jscp-custom-radius, 0);
+}
+.jsc-picker[data-jscp-theme="octolo"],
+.jsc-picker-trigger-host[data-jscp-theme="octolo"] {
+  --jscp-bg: var(--jscp-custom-bg, var(--jsu-octolo-primary, #69dfa4));
+  --jscp-fg: var(--jscp-custom-color, var(--jsu-octolo-secondary, #273583));
+  --jscp-line-solid: #3d8f78;
+  --jscp-selected: var(--jsu-octolo-secondary, #273583);
+}
+.jsc-picker[data-jscp-theme="octolo-primary"],
+.jsc-picker-trigger-host[data-jscp-theme="octolo-primary"] {
+  --jscp-bg: var(--jscp-custom-bg, #f3fcf8);
+  --jscp-fg: var(--jscp-custom-color, #145233);
+  --jscp-line-solid: #b7e6cf;
+  --jscp-selected: var(--jsu-octolo-primary, #69dfa4);
+}
+.jsc-picker[data-jscp-theme="octolo-secondary"],
+.jsc-picker-trigger-host[data-jscp-theme="octolo-secondary"] {
+  --jscp-bg: var(--jscp-custom-bg, #f5f6fb);
+  --jscp-fg: var(--jscp-custom-color, var(--jsu-octolo-secondary, #273583));
+  --jscp-line-solid: #c4cae3;
+  --jscp-selected: var(--jsu-octolo-secondary, #273583);
+}
+.jsc-picker[data-jscp-theme="octolo"][data-jscp-color-scheme="dark"],
+.jsc-picker-trigger-host[data-jscp-theme="octolo"][data-jscp-color-scheme="dark"] {
+  --jscp-bg: var(--jscp-custom-bg, var(--jsu-octolo-secondary, #273583));
+  --jscp-fg: var(--jscp-custom-color, var(--jsu-octolo-primary, #69dfa4));
+  --jscp-line-solid: #4e5d9c;
+  --jscp-selected: var(--jsu-octolo-primary, #69dfa4);
+}
+.jsc-picker[data-jscp-theme="octolo-primary"][data-jscp-color-scheme="dark"],
+.jsc-picker-trigger-host[data-jscp-theme="octolo-primary"][data-jscp-color-scheme="dark"] {
+  --jscp-bg: var(--jscp-custom-bg, #10281d);
+  --jscp-fg: var(--jscp-custom-color, #e7f8ef);
+  --jscp-line-solid: #2d6a4c;
+  --jscp-selected: var(--jsu-octolo-primary, #69dfa4);
+}
+.jsc-picker[data-jscp-theme="octolo-secondary"][data-jscp-color-scheme="dark"],
+.jsc-picker-trigger-host[data-jscp-theme="octolo-secondary"][data-jscp-color-scheme="dark"] {
+  --jscp-bg: var(--jscp-custom-bg, #171e45);
+  --jscp-fg: var(--jscp-custom-color, #eef1fb);
+  --jscp-line-solid: #3a4680;
+  --jscp-selected: #8b9ae6;
+}
+@media (prefers-color-scheme: dark) {
+  .jsc-picker[data-jscp-theme="octolo"][data-jscp-color-scheme="auto"],
+  .jsc-picker-trigger-host[data-jscp-theme="octolo"][data-jscp-color-scheme="auto"] {
+    --jscp-bg: var(--jscp-custom-bg, var(--jsu-octolo-secondary, #273583));
+    --jscp-fg: var(--jscp-custom-color, var(--jsu-octolo-primary, #69dfa4));
+    --jscp-line-solid: #4e5d9c;
+    --jscp-selected: var(--jsu-octolo-primary, #69dfa4);
+  }
+  .jsc-picker[data-jscp-theme="octolo"][data-jscp-color-scheme="auto"]
+    .jsc-picker-day[aria-pressed="true"],
+  .jsc-picker-trigger-host[data-jscp-theme="octolo"][data-jscp-color-scheme="auto"]
+    .jsc-picker-day[aria-pressed="true"] {
+    color: var(--jsu-octolo-on-primary, #143528);
+  }
+  .jsc-picker[data-jscp-theme="octolo-primary"][data-jscp-color-scheme="auto"],
+  .jsc-picker-trigger-host[data-jscp-theme="octolo-primary"][data-jscp-color-scheme="auto"] {
+    --jscp-bg: var(--jscp-custom-bg, #10281d);
+    --jscp-fg: var(--jscp-custom-color, #e7f8ef);
+    --jscp-line-solid: #2d6a4c;
+    --jscp-selected: var(--jsu-octolo-primary, #69dfa4);
+  }
+  .jsc-picker[data-jscp-theme="octolo-secondary"][data-jscp-color-scheme="auto"],
+  .jsc-picker-trigger-host[data-jscp-theme="octolo-secondary"][data-jscp-color-scheme="auto"] {
+    --jscp-bg: var(--jscp-custom-bg, #171e45);
+    --jscp-fg: var(--jscp-custom-color, #eef1fb);
+    --jscp-line-solid: #3a4680;
+    --jscp-selected: #8b9ae6;
+  }
+}
+.jsc-picker[data-jscp-theme="glass"],
+.jsc-picker-trigger-host[data-jscp-theme="glass"] {
+  --jscp-radius: var(--jscp-custom-radius, var(--jsu-radius-glass, 0.75rem));
+  --jscp-line: color-mix(
+    in srgb,
+    var(--jscp-line-solid) var(--jsu-glass-border-alpha, 62%),
+    transparent
+  );
+}
+.jsc-picker[data-jscp-theme="glass"] {
+  background: color-mix(
+    in srgb,
+    var(--jscp-bg) var(--jsu-glass-bg-alpha, 48%),
+    transparent
+  );
+  backdrop-filter: blur(var(--jsu-bg-blur, 18px))
+    saturate(var(--jsu-bg-saturate, 1.8));
+}
+.jsc-picker-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+:is(.jsc-picker, .jsc-picker-trigger-host) .jdf-form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  width: auto;
+  font: inherit;
+  color: inherit;
+}
+:is(.jsc-picker, .jsc-picker-trigger-host)
+  .jdf-form[data-jdf-theme="none"]
+  :is([data-field] input, [data-field] select, .jdf-control-frame) {
+  appearance: none;
+  border: var(--jscp-border) solid var(--jscp-line);
+  border-radius: var(--jscp-radius);
+  background: var(--jscp-bg);
+  color: var(--jscp-fg);
+  font: inherit;
+}
+.jsc-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.jsc-picker-weekday {
+  text-align: center;
+  font-size: 0.75em;
+  color: var(--jscp-fg);
+  opacity: 0.7;
+}
+.jsc-picker-nav,
+.jsc-picker-day {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: var(--jscp-border) solid var(--jscp-line);
+  border-radius: var(--jscp-radius);
+  min-height: 32px;
+  cursor: pointer;
+}
+.jsc-picker-day {
+  font-size: 0.87em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3px;
+  min-width: 0;
+}
+.jsc-picker[data-jscp-size="small"] .jsc-picker-day {
+  min-height: 26px;
+}
+.jsc-picker[data-jscp-size="large"] .jsc-picker-day {
+  min-height: 40px;
+}
+.jsc-picker-day[data-outside="true"] {
+  opacity: 0.5;
+}
+.jsc-picker-day[aria-pressed="true"] {
+  background: var(--jscp-selected);
+  color: #fff;
+  border-color: transparent;
+  opacity: 1;
+}
+.jsc-picker[data-jscp-theme="octolo"][data-jscp-color-scheme="dark"]
+  .jsc-picker-day[aria-pressed="true"],
+.jsc-picker-trigger-host[data-jscp-theme="octolo"][data-jscp-color-scheme="dark"]
+  .jsc-picker-day[aria-pressed="true"] {
+  color: var(--jsu-octolo-on-primary, #143528);
+}
+.jsc-picker-day:disabled {
+  text-decoration: line-through;
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.jsc-picker-day:not(:disabled):hover,
+.jsc-picker-nav:hover {
+  outline: 2px solid var(--jscp-selected);
+  outline-offset: -2px;
+}
+.jsc-picker-day small {
+  font-size: 0.65em;
+}
+.jsc-picker-hint {
+  margin-top: 8px;
+  font-size: 0.8em;
+}
+.jso-context-menu.jso-popover:has(> .jsc-picker) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.jso-context-menu.jso-popover:has(> .jsc-picker)::before {
+  display: none;
+}

@@ -1,0 +1,202 @@
+/* Principal Octolo calendar: mint surface, navy text and accent. */
+.jsc-surface[data-jsc-theme="octolo"] {
+  --jsc-fallback-surface: var(--jsu-octolo-primary, #69dfa4);
+  --jsc-fallback-text: var(--jsu-octolo-secondary, #273583);
+  --jsc-fallback-muted: #2f4a78;
+  --jsc-fallback-border: #3d8f78;
+  --jsc-fallback-subtle: #8ae6b8;
+  --jsc-fallback-accent: var(--jsu-octolo-secondary, #273583);
+}
+
+@media (prefers-color-scheme: dark) {
+  .jsc-surface[data-jsc-theme="octolo"]:not([data-jsc-color-scheme="light"]) {
+    --jsc-fallback-surface: var(--jsu-octolo-secondary, #273583);
+    --jsc-fallback-text: var(--jsu-octolo-primary, #69dfa4);
+    --jsc-fallback-muted: #9ee8c4;
+    --jsc-fallback-border: #4e5d9c;
+    --jsc-fallback-subtle: #323f8c;
+    --jsc-fallback-accent: var(--jsu-octolo-primary, #69dfa4);
+  }
+}
+
+.jsc-surface[data-jsc-theme="octolo"][data-jsc-color-scheme="light"] {
+  --jsc-fallback-surface: var(--jsu-octolo-primary, #69dfa4);
+  --jsc-fallback-text: var(--jsu-octolo-secondary, #273583);
+  --jsc-fallback-muted: #2f4a78;
+  --jsc-fallback-border: #3d8f78;
+  --jsc-fallback-subtle: #8ae6b8;
+  --jsc-fallback-accent: var(--jsu-octolo-secondary, #273583);
+}
+
+.jsc-surface[data-jsc-theme="octolo"][data-jsc-color-scheme="dark"] {
+  --jsc-fallback-surface: var(--jsu-octolo-secondary, #273583);
+  --jsc-fallback-text: var(--jsu-octolo-primary, #69dfa4);
+  --jsc-fallback-muted: #9ee8c4;
+  --jsc-fallback-border: #4e5d9c;
+  --jsc-fallback-subtle: #323f8c;
+  --jsc-fallback-accent: var(--jsu-octolo-primary, #69dfa4);
+}
+
+.jsc-surface:is(
+  [data-jsc-theme="octolo"],
+  [data-jsc-theme="octolo-primary"],
+  [data-jsc-theme="octolo-secondary"]
+) {
+  --jsc-radius: var(--jsc-custom-radius, 0.7rem);
+  --jsc-event-radius: 0.5rem;
+  --jsc-on-accent: #ffffff;
+}
+
+.jsc-surface[data-jsc-theme="octolo-primary"] {
+  --jsc-on-accent: var(--jsu-octolo-on-primary, #143528);
+}
+
+@media (prefers-color-scheme: dark) {
+  .jsc-surface[data-jsc-theme="octolo"]:not([data-jsc-color-scheme="light"]),
+  .jsc-surface[data-jsc-theme="octolo-primary"]:not(
+      [data-jsc-color-scheme="light"]
+    ) {
+    --jsc-on-accent: var(--jsu-octolo-on-primary, #143528);
+  }
+}
+
+.jsc-surface[data-jsc-theme="octolo"][data-jsc-color-scheme="dark"],
+.jsc-surface[data-jsc-theme="octolo-primary"][data-jsc-color-scheme="dark"] {
+  --jsc-on-accent: var(--jsu-octolo-on-primary, #143528);
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  ):is([style*="--jsc-custom-bg"], [style*="--jsc-custom-color"]) {
+  --jsc-fallback-accent: var(--jsc-text);
+  --jsc-on-accent: var(--jsc-surface);
+}
+
+.jsc-calendar.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  ) {
+  border-color: color-mix(
+    in srgb,
+    var(--jsc-accent-color) 28%,
+    var(--jsc-line)
+  );
+  box-shadow:
+    0 18px 40px color-mix(in srgb, var(--jsc-accent-color) 16%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--jsc-accent-color) 10%, transparent);
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  )
+  :is(.jsc-toolbar, .jsc-tools) {
+  background: var(--jsc-accent-color);
+  color: var(--jsc-on-accent);
+  border-bottom: 0;
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  )
+  :is(.jsc-toolbar, .jsc-tools)
+  .jdf-form {
+  --jdf-theme-color: var(--jsc-accent-color) !important;
+  --jdf-theme-background: transparent !important;
+  --jdf-theme-text: var(--jsc-on-accent) !important;
+  --jdf-content-color: var(--jsc-on-accent) !important;
+  --jdf-color: var(--jsc-on-accent) !important;
+  --jdf-muted: color-mix(in srgb, var(--jsc-on-accent) 72%, transparent);
+  --jdf-background: transparent !important;
+  color: var(--jsc-on-accent);
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  )
+  :is(.jsc-toolbar, .jsc-tools)
+  :is(select, input, button, .jdf-control-frame) {
+  background-color: transparent;
+  color: var(--jsc-on-accent) !important;
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  )
+  :is(.jsc-toolbar, .jsc-tools)
+  :is(
+    input[type="button"],
+    select,
+    .jdf-service-action,
+    .jsc-toolbar-icon
+  ):hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--jsc-on-accent) 16%, transparent);
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  )
+  :is(.jsc-weekday, .jsc-week-heading, .jsc-week-number) {
+  background: color-mix(
+    in srgb,
+    var(--jsc-accent-color) 10%,
+    var(--jsc-surface)
+  );
+  color: var(--jsc-accent-color);
+  border-bottom-color: color-mix(
+    in srgb,
+    var(--jsc-accent-color) 18%,
+    var(--jsc-line)
+  );
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  )
+  .jsc-cell-header {
+  background: color-mix(
+    in srgb,
+    var(--jsc-accent-color) 7%,
+    var(--jsc-surface)
+  );
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  )
+  :is(
+    .jsc-cell[data-today="true"] .jsc-day-number,
+    .jsc-year-day[data-today="true"] .jsc-year-day-number,
+    .jsc-year-count
+  ) {
+  color: var(--jsc-on-accent);
+}
+
+.jsc-surface:is(
+    [data-jsc-theme="octolo"],
+    [data-jsc-theme="octolo-primary"],
+    [data-jsc-theme="octolo-secondary"]
+  )
+  .jsc-event {
+  background: color-mix(
+    in srgb,
+    var(--jsc-event-color) 18%,
+    var(--jsc-surface)
+  );
+}

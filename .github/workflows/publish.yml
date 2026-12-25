@@ -1,0 +1,87 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify release versions
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          node -e '
+            const [version] = process.argv.slice(1);
+            const packages = ["temporal", "pickers", "core", "builder", "react", "vue", "web-component"];
+            if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
+              console.error(`Release tag must use a stable version: v${version}`);
+              process.exit(1);
+            }
+            for (const packageName of packages) {
+              const manifest = require(`./packages/${packageName}/package.json`);
+              if (manifest.version !== version) {
+                console.error(`${packageName} version ${manifest.version} does not match tag version ${version}`);
+                process.exit(1);
+              }
+              for (const [name, spec] of Object.entries(manifest.dependencies ?? {})) {
+                if (String(spec).startsWith("file:")) {
+                  console.error(`${packageName} dependency ${name} must be a published npm version, not a local path`);
+                  process.exit(1);
+                }
+              }
+            }
+            const root = require("./package.json");
+            for (const [name, spec] of Object.entries(root.dependencies ?? {})) {
+              if (String(spec).startsWith("file:")) {
+                console.error(`root dependency ${name} must be a published npm version, not a local path`);
+                process.exit(1);
+              }
+            }
+          ' "$version"
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - name: Publish all packages
+        run: |
+          published() {
+            npm view "$1@$2" version >/dev/null 2>&1
+          }
+          for package in temporal pickers core builder react vue web-component; do
+            name="$(node -p "require('./packages/${package}/package.json').name")"
+            version="$(node -p "require('./packages/${package}/package.json').version")"
+            if published "$name" "$version"; then
+              echo "$name@$version is already on npm"
+              continue
+            fi
+            published_ok=0
+            for attempt in 1 2 3; do
+              if npm publish --workspace="packages/$package" --access public; then
+                published_ok=1
+                break
+              fi
+              if published "$name" "$version"; then
+                echo "$name@$version appeared on npm after a failed publish attempt"
+                published_ok=1
+                break
+              fi
+              echo "Retrying $name@$version ($attempt/3)"
+              sleep $((attempt * 5))
+            done
+            if [ "$published_ok" -ne 1 ]; then
+              echo "Failed to publish $name@$version"
+              exit 1
+            fi
+          done

@@ -1,0 +1,29 @@
+.demo-framework-preview,
+#preset-renderer [data-preview] {
+  min-width: 0;
+}
+.demo-framework-preview {
+  place-items: stretch;
+}
+.demo-framework-preview > * {
+  width: 100%;
+  min-width: 0;
+}
+#preset-renderer:has(.jsc-calendar) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#preset-renderer:has(.jsc-calendar) > * {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+#preset-renderer .jsc-calendar {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+}

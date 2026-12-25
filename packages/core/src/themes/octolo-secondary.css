@@ -1,0 +1,40 @@
+/* Secondary Octolo calendar: navy surfaces. */
+.jsc-surface[data-jsc-theme="octolo-secondary"] {
+  --jsc-fallback-surface: #f5f6fb;
+  --jsc-fallback-text: var(--jsu-octolo-secondary, #273583);
+  --jsc-fallback-muted: #5c6799;
+  --jsc-fallback-border: #c4cae3;
+  --jsc-fallback-subtle: #e8ebf6;
+  --jsc-fallback-accent: var(--jsu-octolo-secondary, #273583);
+}
+
+@media (prefers-color-scheme: dark) {
+  .jsc-surface[data-jsc-theme="octolo-secondary"]:not(
+      [data-jsc-color-scheme="light"]
+    ) {
+    --jsc-fallback-surface: #171e45;
+    --jsc-fallback-text: #eef1fb;
+    --jsc-fallback-muted: #b4bddc;
+    --jsc-fallback-border: #3a4680;
+    --jsc-fallback-subtle: #222a5c;
+    --jsc-fallback-accent: #8b9ae6;
+  }
+}
+
+.jsc-surface[data-jsc-theme="octolo-secondary"][data-jsc-color-scheme="light"] {
+  --jsc-fallback-surface: #f5f6fb;
+  --jsc-fallback-text: var(--jsu-octolo-secondary, #273583);
+  --jsc-fallback-muted: #5c6799;
+  --jsc-fallback-border: #c4cae3;
+  --jsc-fallback-subtle: #e8ebf6;
+  --jsc-fallback-accent: var(--jsu-octolo-secondary, #273583);
+}
+
+.jsc-surface[data-jsc-theme="octolo-secondary"][data-jsc-color-scheme="dark"] {
+  --jsc-fallback-surface: #171e45;
+  --jsc-fallback-text: #eef1fb;
+  --jsc-fallback-muted: #b4bddc;
+  --jsc-fallback-border: #3a4680;
+  --jsc-fallback-subtle: #222a5c;
+  --jsc-fallback-accent: #8b9ae6;
+}

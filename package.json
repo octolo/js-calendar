@@ -1,0 +1,41 @@
+{
+  "name": "@octolo/js-calendar-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "audit": "npm run format:check && npm run typecheck && npm test && npm run test:types && npm run test:browser && npm run pack:check",
+    "pack:check": "npm pack --dry-run --workspaces",
+    "dev": "node scripts/serve.mjs",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,css}\" \"packages/builder/presets/*.{ts,js}\" \"examples/*/example.{ts,js}\" \"scripts/*.mjs\" \"tests/*.{mjs,ts}\"",
+    "format:check": "prettier --check \"packages/*/src/**/*.{ts,css}\" \"packages/builder/presets/*.{ts,js}\" \"examples/*/example.{ts,js}\" \"scripts/*.mjs\" \"tests/*.{mjs,ts}\"",
+    "test:types": "tsc -p tests/tsconfig.consumer.json"
+  },
+  "dependencies": {
+    "@octolo/js-builder": "^0.1.3",
+    "@octolo/js-dynamic-form": "^0.4.0",
+    "@octolo/js-overlay": "^0.8.5",
+    "@octolo/js-ui": "^0.1.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.58.0",
+    "prettier": "^3.10.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

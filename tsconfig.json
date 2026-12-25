@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable",
+      "ES2022.Intl"
+    ],
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@octolo/js-calendar": [
+        "./packages/core/src/index.ts"
+      ],
+      "@octolo/js-calendar-pickers": [
+        "./packages/pickers/src/index.ts"
+      ],
+      "@octolo/js-calendar-temporal": [
+        "./packages/temporal/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "packages/*/src",
+    "packages/builder/presets"
+  ],
+  "exclude": [
+    "packages/builder/presets/main.ts",
+    "packages/builder/presets/catalog.js"
+  ]
+}

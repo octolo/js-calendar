@@ -1,0 +1,19 @@
+.jsc-surface[data-jsc-theme="glass"] {
+  --jsc-radius: var(--jsc-custom-radius, var(--jsu-radius-glass, 0.75rem));
+  --jsc-surface: color-mix(
+    in srgb,
+    var(--jsc-custom-bg, var(--jsc-fallback-surface))
+      var(--jsu-glass-bg-alpha, 48%),
+    transparent
+  );
+  --jsc-line: color-mix(
+    in srgb,
+    var(--jsc-fallback-border) var(--jsu-glass-border-alpha, 62%),
+    transparent
+  );
+}
+.jsc-calendar[data-jsc-theme="glass"] {
+  backdrop-filter: blur(var(--jsu-bg-blur, 18px))
+    saturate(var(--jsu-bg-saturate, 1.8));
+  box-shadow: 0 10px 28px #00000029;
+}
