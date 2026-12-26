@@ -1,6 +1,6 @@
 {
   "name": "@octolo/js-calendar-temporal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Civil dates, calendar systems, and time-zone conversion without DOM or product dependencies.",
   "repository": {

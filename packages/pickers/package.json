@@ -1,6 +1,6 @@
 {
   "name": "@octolo/js-calendar-pickers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Reusable date and range pickers with overlay popovers, independent of the full calendar.",
   "repository": {
@@ -34,9 +34,9 @@
     "**/*.css"
   ],
   "dependencies": {
-    "@octolo/js-ui": "^0.1.3",
-    "@octolo/js-overlay": "^0.8.5",
-    "@octolo/js-dynamic-form": "^0.4.0",
-    "@octolo/js-calendar-temporal": "0.1.0"
+    "@octolo/js-ui": "^0.1.4",
+    "@octolo/js-overlay": "^0.8.6",
+    "@octolo/js-dynamic-form": "^0.4.1",
+    "@octolo/js-calendar-temporal": "0.1.1"
   }
 }

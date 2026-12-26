@@ -1,6 +1,6 @@
 {
   "name": "@octolo/js-calendar-web-component",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "HTML custom elements for js-calendar, date pickers, and range pickers.",
   "repository": {
@@ -32,7 +32,7 @@
     "./browser/js-calendar-web-component.js"
   ],
   "dependencies": {
-    "@octolo/js-calendar": "0.1.0",
-    "@octolo/js-calendar-pickers": "0.1.0"
+    "@octolo/js-calendar": "0.1.1",
+    "@octolo/js-calendar-pickers": "0.1.1"
   }
 }

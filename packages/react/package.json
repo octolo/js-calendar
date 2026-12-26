@@ -1,6 +1,6 @@
 {
   "name": "@octolo/js-calendar-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "React components for js-calendar, date pickers, and range pickers.",
   "repository": {
@@ -28,8 +28,8 @@
     "**/*.css"
   ],
   "dependencies": {
-    "@octolo/js-calendar": "0.1.0",
-    "@octolo/js-calendar-pickers": "0.1.0"
+    "@octolo/js-calendar": "0.1.1",
+    "@octolo/js-calendar-pickers": "0.1.1"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"
