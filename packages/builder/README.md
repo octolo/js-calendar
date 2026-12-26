@@ -1,8 +1,7 @@
 # @octolo/js-calendar-builder
 
-Navigateur de presets js-calendar. Le chrome, les options globales et les
-presets d’apparence viennent de `@octolo/js-builder`. Les réglages utilisent
-js-dynamic-form.
+Preset browser for js-calendar. Chrome, global options, and appearance
+presets come from `@octolo/js-builder`. Settings use js-dynamic-form.
 
-Ouvrir `presets/index.html`. Composants : Calendar, Date picker, Range picker.
-Frameworks : Vanilla, React, Vue.
+Open `presets/index.html`. Components: Calendar, Date picker, Range picker.
+Frameworks: Vanilla, React, Vue.

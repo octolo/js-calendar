@@ -1,24 +1,24 @@
 # @octolo/js-calendar
 
-Bibliothèque calendaire frontend dans le même moule que js-overlay et
-js-dynamic-form : un cœur Vanilla, des wrappers Vue / React / Web Component,
-et un navigateur de presets construit avec js-builder.
+Frontend calendar library in the same shape as js-overlay and
+js-dynamic-form: a Vanilla core, Vue / React / Web Component wrappers,
+and a preset browser built with js-builder.
 
 ```text
-packages/temporal         dates civiles, calendriers Intl, fuseaux
+packages/temporal         civil dates, Intl calendars, time zones
 packages/core             @octolo/js-calendar
-packages/pickers          date / période, popovers js-overlay
-packages/builder          presets et démo
+packages/pickers          date / range, js-overlay popovers
+packages/builder          presets and demo
 packages/web-component    <js-calendar>
-packages/react            composants React
-packages/vue              composants Vue
+packages/react            React components
+packages/vue              Vue components
 ```
 
-Les inputs viennent de js-dynamic-form. Les dialogues, popovers, alertes et
-infobulles viennent de js-overlay. L’apparence commune est `theme`, `size`,
-`colorScheme`, `radius`, `borderWidth`, `themeColor` et `themeTextColor`.
+Inputs come from js-dynamic-form. Dialogs, popovers, alerts, and
+tooltips come from js-overlay. Shared appearance is `theme`, `size`,
+`colorScheme`, `radius`, `borderWidth`, `themeColor`, and `themeTextColor`.
 
-Le CSS n’est jamais injecté :
+CSS is never injected:
 
 ```js
 import { createCalendar, calendarPage } from "@octolo/js-calendar";
@@ -32,14 +32,14 @@ calendarPage({
 });
 ```
 
-## Essayer
+## Try it
 
-Ouvrir `packages/builder/presets/index.html`. Le navigateur reprend le chrome
-js-overlay / js-dynamic-form : composant, preset, framework (Vanilla, React,
-Vue), Builder / Playground / Code, et options globales avec les presets
-Frosted, Midnight, Ocean, Rose, Ink, Citrus.
+Open `packages/builder/presets/index.html`. The browser reuses the
+js-overlay / js-dynamic-form chrome: component, preset, framework
+(Vanilla, React, Vue), Builder / Playground / Code, and global options
+with the Frosted, Midnight, Ocean, Rose, Ink, and Citrus presets.
 
-## Commandes
+## Commands
 
 ```bash
 npm install
@@ -50,32 +50,32 @@ npm run test:browser
 npm run typecheck
 ```
 
-## Publication
+## Publishing
 
-La publication passe par GitHub Actions et npm trusted publishing.
-Configure le Trusted Publisher de chaque paquet `@octolo/js-calendar*` :
+Publishing uses GitHub Actions and npm trusted publishing.
+Configure the Trusted Publisher for every `@octolo/js-calendar*` package:
 
 - Organization: `octolo`
 - Repository: `js-calendar`
 - Workflow filename: `publish.yml`
 - Allow direct `npm publish`
 
-La version de chaque `package.json` doit correspondre au tag. Une version déjà
-présente sur npm ne peut pas être republiée.
+Every `package.json` version must match the tag. A version already on
+npm cannot be published again.
 
 ```bash
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-## Intégrations
+## Integrations
 
-| Paquet | Rôle |
+| Package | Role |
 | --- | --- |
-| `@octolo/js-calendar` | Calendrier Vanilla |
-| `@octolo/js-calendar-pickers` | Date et période |
-| `@octolo/js-calendar-builder` | Presets et démo |
-| `@octolo/js-calendar-web-component` | Éléments HTML |
+| `@octolo/js-calendar` | Vanilla calendar |
+| `@octolo/js-calendar-temporal` | Dates, calendars, and time zones |
+| `@octolo/js-calendar-pickers` | Date and range pickers |
+| `@octolo/js-calendar-builder` | Presets and demo |
+| `@octolo/js-calendar-web-component` | HTML elements |
 | `@octolo/js-calendar-react` | React |
 | `@octolo/js-calendar-vue` | Vue |
-|

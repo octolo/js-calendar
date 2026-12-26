@@ -2,7 +2,7 @@
   "name": "@octolo/js-calendar-pickers",
   "version": "0.1.0",
   "type": "module",
-  "description": "Reusable date and range pickers",
+  "description": "Reusable date and range pickers with overlay popovers, independent of the full calendar.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/octolo/js-calendar.git",

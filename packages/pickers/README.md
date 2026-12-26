@@ -1,7 +1,8 @@
 # @octolo/js-calendar-pickers
 
-Widgets date et période. js-ui fournit l’apparence, js-overlay les popovers,
-js-dynamic-form les boutons de navigation et le pont de champ date.
+Date and range widgets. js-ui supplies appearance, js-overlay supplies
+popovers, and js-dynamic-form supplies navigation buttons and the date
+field bridge.
 
 ```js
 import { createDateRangePicker, mountDateField } from "@octolo/js-calendar-pickers";

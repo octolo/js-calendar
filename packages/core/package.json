@@ -2,7 +2,7 @@
   "name": "@octolo/js-calendar",
   "version": "0.1.0",
   "type": "module",
-  "description": "Framework-agnostic modular calendar",
+  "description": "Framework-agnostic calendar with sources, filters, permissions, and Octolo appearance.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/octolo/js-calendar.git",

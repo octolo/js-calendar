@@ -2,7 +2,7 @@
   "name": "@octolo/js-calendar-temporal",
   "version": "0.1.0",
   "type": "module",
-  "description": "Calendar math and time zone conversion without DOM or product dependencies",
+  "description": "Civil dates, calendar systems, and time-zone conversion without DOM or product dependencies.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/octolo/js-calendar.git",

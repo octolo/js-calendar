@@ -1,15 +1,17 @@
 # @octolo/js-calendar-temporal
 
-Calcul temporel indépendant du DOM et des produits Octolo.
-Expose isDay, addDays, daysBetween, monthRange, monthGrid, shiftMonth,
-formatDay, civilDay, wallToInstant, instantToWall, rangeInstants, etc.
+Date math with no DOM and no Octolo product dependency.
+Exports `isDay`, `addDays`, `daysBetween`, `monthRange`, `monthGrid`,
+`shiftMonth`, `formatDay`, `civilDay`, `wallToInstant`, `instantToWall`,
+`rangeInstants`, and related helpers.
 
-Dates civiles YYYY-MM-DD ; instants UTC avec offset ; intervalles semi-ouverts.
-Les conversions non grégoriennes utilisent les capacités Intl du navigateur.
-Les heures locales inexistantes sont rejetées ; ambiguïtés earlier/later/reject.
+Civil dates use `YYYY-MM-DD`. Instants are UTC with an offset. Intervals
+are half-open. Non-Gregorian conversion uses the browser Intl APIs.
+Nonexistent local times are rejected. Ambiguous times accept
+`earlier`, `later`, or `reject`.
 
-~~~js
-import {monthGrid,wallToInstant} from "@octolo/js-calendar-temporal";
-console.log(monthGrid("2026-02-02","chinese"));
-console.log(wallToInstant("2026-02-02T14:00","Europe/Paris"));
-~~~
+```js
+import { monthGrid, wallToInstant } from "@octolo/js-calendar-temporal";
+console.log(monthGrid("2026-02-02", "chinese"));
+console.log(wallToInstant("2026-02-02T14:00", "Europe/Paris"));
+```

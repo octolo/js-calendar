@@ -2,7 +2,7 @@
   "name": "@octolo/js-calendar-web-component",
   "version": "0.1.0",
   "type": "module",
-  "description": "Native HTML wrapper",
+  "description": "HTML custom elements for js-calendar, date pickers, and range pickers.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/octolo/js-calendar.git",

@@ -2,7 +2,7 @@
   "name": "@octolo/js-calendar-react",
   "version": "0.1.0",
   "type": "module",
-  "description": "React wrapper",
+  "description": "React components for js-calendar, date pickers, and range pickers.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/octolo/js-calendar.git",

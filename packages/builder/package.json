@@ -2,7 +2,7 @@
   "name": "@octolo/js-calendar-builder",
   "version": "0.1.0",
   "type": "module",
-  "description": "Calendar preset browser and configuration builder",
+  "description": "Preset browser and configuration builder for js-calendar, date pickers, and range pickers.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/octolo/js-calendar.git",
